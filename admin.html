@@ -15,7 +15,20 @@
   </header>
   <main class="admin-main">
     <div class="admin-title"><div><span class="eyebrow">GERENCIAMENTO</span><h1>Produtos</h1><p>Cadastre e organize os itens que aparecem no cardápio.</p></div></div>
-    <div class="admin-warning"><strong>Versão inicial de demonstração:</strong> os dados ficam salvos apenas neste navegador. Para a equipe inteira compartilhar as alterações, será necessário conectar um banco de dados e publicar o sistema.</div>
+    <section class="admin-card" id="login-box">
+      <h2>Entrar no painel</h2>
+      <form id="login-form">
+        <div class="form-grid">
+          <label>E-mail<input id="login-email" type="email" required autocomplete="username"></label>
+          <label>Senha<input id="login-password" type="password" required autocomplete="current-password"></label>
+        </div>
+        <p id="login-error" class="status-off hidden"></p>
+        <div class="form-actions"><button class="primary-button" type="submit">ENTRAR</button></div>
+      </form>
+    </section>
+
+    <div id="admin-panel" class="hidden">
+    <div class="form-actions"><button class="secondary-button" type="button" id="logout-button">SAIR</button></div>
 
     <section class="admin-card">
       <h2 id="form-title">Adicionar produto</h2>
@@ -38,7 +51,10 @@
       <div class="list-heading"><h2>Produtos cadastrados</h2><span id="product-total">0 itens</span></div>
       <div class="admin-table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Status</th><th>Ações</th></tr></thead><tbody id="admin-product-list"></tbody></table></div>
     </section>
+    </div>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>

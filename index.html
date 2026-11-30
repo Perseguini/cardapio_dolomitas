@@ -66,10 +66,6 @@
       <div id="empty-state" class="empty-state hidden">Não encontramos produtos com essa busca.</div>
     </section>
 
-    <section class="call-waiter">
-      <div><span class="eyebrow">PRECISA DE UMA AJUDA?</span><h2>Estamos por aqui.</h2><p>Chame nosso garçom para tirar dúvidas, conferir disponibilidade ou fechar seu pedido.</p></div>
-      <button id="waiter-button" class="waiter-button">CHAMAR GARÇOM <span>↗</span></button>
-    </section>
   </main>
 
  <footer class="footer">
@@ -85,20 +81,11 @@
   </p>
 </footer>
 
-  <button class="cart-fab" id="cart-open" aria-label="Abrir carrinho"><span>Meu pedido</span><b id="cart-count">0</b></button>
 
-  <div class="modal-backdrop hidden" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
-    <section class="cart-panel">
-      <div class="cart-header"><div><span class="eyebrow">SUA SELEÇÃO</span><h2 id="cart-title">Meu pedido</h2></div><button class="icon-button" id="cart-close" aria-label="Fechar">×</button></div>
-      <div id="cart-items" class="cart-items"></div>
-      <div id="cart-empty" class="cart-empty">Seu pedido ainda está vazio.<br>Escolha algo no cardápio para começar.</div>
-      <label class="observation-label" for="cart-observation">Alguma observação?</label>
-      <textarea id="cart-observation" rows="2" placeholder="Ex.: sem gelo, molho à parte..."></textarea>
-      <div class="cart-footer"><div class="cart-total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></div><button id="present-order" class="primary-button">APRESENTAR AO GARÇOM</button><small>Esta versão monta o resumo para apresentar ao garçom. O envio automático será integrado futuramente.</small></div>
-    </section>
-  </div>
 
   <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/menu.js"></script>
 </body>
 </html>

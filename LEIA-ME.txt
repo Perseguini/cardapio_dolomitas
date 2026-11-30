@@ -39,3 +39,10 @@ PERSONALIZAÇÃO
 
 DADOS E IDENTIDADE
 Este é um protótipo independente para apresentação e validação. Antes de publicar para uso comercial, confirme com a cervejaria autorização para uso do nome, logotipo, fotografias e demais materiais da marca, além de conferir cardápio, preços e disponibilidade.
+
+SUPABASE (BANCO DE DADOS)
+- Rode o arquivo supabase.sql no SQL Editor do Supabase (cria a tabela, as regras de segurança e os 6 chopes).
+- Preencha js/config.js com a URL do projeto e a chave pública (anon/publishable).
+- Crie o usuário admin em Authentication > Users e DESLIGUE o cadastro público de novos usuários.
+- O painel (admin.html) exige login; o cardápio (index.html) só lê produtos ativos.
+- Produtos sem preço simplesmente não exibem valor. O carrinho/"Meu pedido" foi removido; o botão Chamar garçom também foi removido por enquanto.
