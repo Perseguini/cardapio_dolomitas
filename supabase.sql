@@ -25,6 +25,12 @@ create policy "publico le produtos ativos" on public.produtos
 create policy "admin gerencia produtos" on public.produtos
   for all to authenticated using (true) with check (true);
 
+-- Permissões de acesso à tabela (sem isso a API responde 403)
+grant usage on schema public to anon, authenticated;
+grant select on public.produtos to anon;
+grant select, insert, update, delete on public.produtos to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- Produtos iniciais
 insert into public.produtos (name, category, description, details, emoji, tag) values
 ('Pilsen','Chopes','Leve, refrescante e equilibrada. O carro-chefe da casa.','{"4% vol","10 IBU"}','🍺','CLÁSSICO'),

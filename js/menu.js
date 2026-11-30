@@ -5,6 +5,8 @@
 let products = [];
 let activeCategory = "Todos";
 
+const defaultEmoji = { Chopes: "🍺", Drinks: "🍹", Bebidas: "🥤", "Porções": "🍟" };
+
 const money = value => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 
 function escapeHTML(value) {
@@ -44,7 +46,7 @@ function renderProducts() {
     <article class="product-card">
       <div class="product-art">
         <span class="product-tag">${escapeHTML(product.tag || product.category)}</span>
-        <span class="product-emoji">${escapeHTML(product.emoji || "🍽️")}</span>
+        <span class="product-emoji">${escapeHTML(product.emoji || defaultEmoji[product.category] || "🍽️")}</span>
       </div>
       <div class="product-info">
         <h3>${escapeHTML(product.name)}</h3>

@@ -67,7 +67,7 @@ form.addEventListener("submit", async event => {
     name: $("product-name").value.trim(),
     category: $("product-category").value,
     price: $("product-price").value === "" ? null : Number($("product-price").value),
-    emoji: $("product-emoji").value.trim() || "🍽️",
+    emoji: $("product-emoji").value || null,
     description: $("product-description").value.trim(),
     details: $("product-details").value.split(",").map(value => value.trim()).filter(Boolean),
     tag: $("product-tag").value.trim() || $("product-category").value
@@ -94,7 +94,9 @@ $("admin-product-list").addEventListener("click", async event => {
     $("product-name").value = item.name;
     $("product-category").value = item.category;
     $("product-price").value = item.price ?? "";
-    $("product-emoji").value = item.emoji ?? "";
+    const emojiSelect = $("product-emoji");
+    if (item.emoji && ![...emojiSelect.options].some(o => o.value === item.emoji)) emojiSelect.add(new Option(item.emoji, item.emoji));
+    emojiSelect.value = item.emoji ?? "";
     $("product-description").value = item.description ?? "";
     $("product-details").value = (item.details ?? []).join(", ");
     $("product-tag").value = item.tag ?? "";
