@@ -1,0 +1,41 @@
+CARDÁPIO DIGITAL — CERVEJARIA DOLOMITAS
+Desenvolvido por Guilherme Perseguini
+
+ESTRUTURA
+- index.html        Cardápio público para o cliente.
+- admin.html        Painel demonstrativo para cadastrar produtos.
+- css/style.css     Estilos do cardápio.
+- css/admin.css     Estilos do painel.
+- js/menu.js        Categorias, busca, carrinho e identificação da mesa.
+- js/admin.js       Cadastro, edição, ativação e exclusão de produtos.
+
+COMO ABRIR
+1. Extraia o ZIP.
+2. Abra a pasta no VS Code.
+3. Abra index.html no navegador (recomendado usar a extensão Live Server).
+4. Abra admin.html para testar o cadastro de produtos.
+
+QR CODE / MESAS
+Cada mesa pode usar o mesmo endereço com um parâmetro diferente:
+- https://SEU-SITE.vercel.app/?mesa=01
+- https://SEU-SITE.vercel.app/?mesa=02
+- https://SEU-SITE.vercel.app/?mesa=03
+
+O número da mesa aparece no topo do cardápio.
+
+IMPORTANTE SOBRE ESTA VERSÃO
+- Os seis estilos de chope foram baseados nas informações públicas do site oficial da Cervejaria Dolomitas.
+- Os preços não foram inventados: aparecem como "Consulte o garçom".
+- Drinks, outras bebidas e porções estão como categorias prontas para cadastro no painel.
+- O painel salva os produtos no localStorage do navegador. Isso é apenas uma demonstração: não sincroniza automaticamente entre celulares e computadores.
+- O carrinho monta uma folha de resumo para o cliente apresentar ao garçom. Ainda não envia pedidos para cozinha, WhatsApp ou painel.
+- Para uso real em várias mesas e dispositivos, será necessário conectar um banco de dados, autenticação administrativa e um serviço de pedidos.
+
+PERSONALIZAÇÃO
+- Cores: edite as variáveis no começo de css/style.css.
+- Produtos iniciais: edite defaultProducts em js/menu.js e initialProducts em js/admin.js.
+- Nome e crédito: procure "DOLOMITAS" e "Guilherme Perseguini" em index.html.
+- Categorias: altere os botões em index.html e as opções de categoria em admin.html.
+
+DADOS E IDENTIDADE
+Este é um protótipo independente para apresentação e validação. Antes de publicar para uso comercial, confirme com a cervejaria autorização para uso do nome, logotipo, fotografias e demais materiais da marca, além de conferir cardápio, preços e disponibilidade.

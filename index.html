@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151713">
+  <meta name="description" content="Cardápio digital da Cervejaria Dolomitas. Chopes artesanais, drinks e porções.">
+  <title>Cardápio | Cervejaria Dolomitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Cervejaria Dolomitas - início">
+      <span class="brand-mark">D</span>
+      <span class="brand-copy"><strong>DOLOMITAS</strong><small>CERVEJARIA ARTESANAL</small></span>
+    </a>
+    <a class="instagram-link" href="https://www.instagram.com/cervejariadolomitas/" target="_blank" rel="noopener">Instagram ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">FEITO COM ARTE · SERVIDO GELADO</span>
+        <h1>Um brinde aos<br><em>bons momentos.</em></h1>
+        <p>Explore nossos sabores e escolha o que vai acompanhar sua experiência.</p>
+        <a href="#cardapio" class="primary-link">EXPLORAR CARDÁPIO <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-circle"></div>
+        <div class="hero-glass"><span></span></div>
+        <div class="hero-caption">CERVEJA<br>FEITA AQUI</div>
+      </div>
+      <div class="hero-bottom"><span>PRODUÇÃO ARTESANAL</span><span>QUALIDADE EM CADA COPO</span></div>
+    </section>
+
+    <section class="welcome-strip">
+      <span class="strip-icon">✳</span>
+      <p>Produção própria, personalidade em cada estilo e bons momentos à mesa.</p>
+    </section>
+
+    <section class="menu-section" id="cardapio">
+      <div class="section-heading">
+        <div><span class="eyebrow">ESCOLHA O SEU FAVORITO</span><h2>Nosso cardápio</h2></div>
+      </div>
+
+      <div class="menu-tools">
+        <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar no cardápio..." aria-label="Buscar produtos"></label>
+        <div class="category-list" id="category-list" aria-label="Categorias">
+          <button class="category-chip active" data-category="Todos">Todos</button>
+          <button class="category-chip" data-category="Chopes">Chopes</button>
+          <button class="category-chip" data-category="Drinks">Drinks</button>
+          <button class="category-chip" data-category="Bebidas">Bebidas</button>
+          <button class="category-chip" data-category="Porções">Porções</button>
+        </div>
+      </div>
+
+      <div class="featured-note">
+        <span class="note-icon">✦</span>
+        <div><strong>Direto da nossa fábrica para o seu copo.</strong><small>Conheça os estilos artesanais Dolomitas.</small></div>
+      </div>
+
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state hidden">Não encontramos produtos com essa busca.</div>
+    </section>
+
+    <section class="call-waiter">
+      <div><span class="eyebrow">PRECISA DE UMA AJUDA?</span><h2>Estamos por aqui.</h2><p>Chame nosso garçom para tirar dúvidas, conferir disponibilidade ou fechar seu pedido.</p></div>
+      <button id="waiter-button" class="waiter-button">CHAMAR GARÇOM <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">DOLOMITAS<span> CERVEJARIA ARTESANAL</span></div>
+    <p class="responsible">Beba com moderação. Aprecie com responsabilidade.</p>
+    <p class="age-note">A venda e o consumo de bebidas alcoólicas são proibidos para menores de 18 anos.</p>
+    <div class="footer-line"></div>
+    <p class="credits">Cardápio digital desenvolvido por <strong>Guilherme Perseguini</strong>.</p>
+  </footer>
+
+  <button class="cart-fab" id="cart-open" aria-label="Abrir carrinho"><span>Meu pedido</span><b id="cart-count">0</b></button>
+
+  <div class="modal-backdrop hidden" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <section class="cart-panel">
+      <div class="cart-header"><div><span class="eyebrow">SUA SELEÇÃO</span><h2 id="cart-title">Meu pedido</h2></div><button class="icon-button" id="cart-close" aria-label="Fechar">×</button></div>
+      <div id="cart-items" class="cart-items"></div>
+      <div id="cart-empty" class="cart-empty">Seu pedido ainda está vazio.<br>Escolha algo no cardápio para começar.</div>
+      <label class="observation-label" for="cart-observation">Alguma observação?</label>
+      <textarea id="cart-observation" rows="2" placeholder="Ex.: sem gelo, molho à parte..."></textarea>
+      <div class="cart-footer"><div class="cart-total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></div><button id="present-order" class="primary-button">APRESENTAR AO GARÇOM</button><small>Esta versão monta o resumo para apresentar ao garçom. O envio automático será integrado futuramente.</small></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/menu.js"></script>
+</body>
+</html>

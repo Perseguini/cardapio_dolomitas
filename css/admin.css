@@ -1,0 +1,37 @@
+/* Estilos exclusivos do painel administrativo */
+.admin-page { min-height: 100vh; }
+.admin-main { width: min(1100px, calc(100% - 36px)); margin: 55px auto 90px; }
+.admin-title { margin-bottom: 25px; }
+.admin-title h1 { margin: 7px 0; font: 600 48px var(--font-display); }
+.admin-title p { color: var(--muted); font-size: 13px; }
+.admin-warning { padding: 15px 18px; margin: 20px 0; border: 1px solid rgba(199,166,106,.3); border-radius: 10px; background: rgba(199,166,106,.07); color: var(--muted); font-size: 11px; line-height: 1.6; }
+.admin-warning strong { color: var(--gold-light); }
+.admin-card { padding: 25px; margin-top: 22px; border: 1px solid var(--line); border-radius: 15px; background: var(--bg-soft); }
+.admin-card h2 { margin: 0 0 20px; font: 600 25px var(--font-display); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.form-grid label { display: flex; flex-direction: column; gap: 7px; color: var(--muted); font-size: 11px; }
+.form-grid .wide { grid-column: 1 / -1; }
+.form-grid input, .form-grid select { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 7px; outline: 0; background: #121510; color: var(--cream); font-size: 12px; }
+.form-grid input:focus, .form-grid select:focus { border-color: var(--gold); }
+.form-actions { display: flex; gap: 10px; margin-top: 20px; }
+.form-actions .primary-button { width: auto; min-width: 180px; }
+.secondary-button { padding: 12px 16px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--cream); font-size: 10px; }
+.list-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.list-heading span { color: var(--muted); font-size: 11px; }
+.admin-table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 11px; }
+th { padding: 12px 9px; color: var(--gold); font-size: 9px; letter-spacing: .1em; }
+td { padding: 13px 9px; border-top: 1px solid var(--line); color: var(--muted); }
+td strong { color: var(--cream); }
+.status-on { color: #9cc18c; }
+.status-off { color: var(--danger); }
+.table-action { margin: 2px 4px 2px 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--cream); font-size: 9px; }
+.table-action.delete { color: var(--danger); }
+@media (max-width: 600px) {
+  .admin-main { margin-top: 35px; }
+  .admin-card { padding: 17px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .wide { grid-column: auto; }
+  .form-actions { flex-direction: column; }
+  .form-actions .primary-button { width: 100%; }
+}

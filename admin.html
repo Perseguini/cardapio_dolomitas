@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151713">
+  <title>Painel de produtos | Dolomitas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">D</span><span class="brand-copy"><strong>DOLOMITAS</strong><small>PAINEL ADMINISTRATIVO</small></span></a>
+    <a class="instagram-link" href="index.html">Ver cardápio ↗</a>
+  </header>
+  <main class="admin-main">
+    <div class="admin-title"><div><span class="eyebrow">GERENCIAMENTO</span><h1>Produtos</h1><p>Cadastre e organize os itens que aparecem no cardápio.</p></div></div>
+    <div class="admin-warning"><strong>Versão inicial de demonstração:</strong> os dados ficam salvos apenas neste navegador. Para a equipe inteira compartilhar as alterações, será necessário conectar um banco de dados e publicar o sistema.</div>
+
+    <section class="admin-card">
+      <h2 id="form-title">Adicionar produto</h2>
+      <form id="product-form">
+        <input type="hidden" id="product-id">
+        <div class="form-grid">
+          <label>Nome do produto<input id="product-name" required maxlength="60" placeholder="Ex.: Chope Pilsen"></label>
+          <label>Categoria<select id="product-category"><option>Chopes</option><option>Drinks</option><option>Bebidas</option><option>Porções</option></select></label>
+          <label>Preço (R$)<input id="product-price" type="number" min="0" step="0.01" placeholder="Deixe vazio para consultar"></label>
+          <label>Ícone / emoji<input id="product-emoji" maxlength="8" placeholder="🍺"></label>
+          <label class="wide">Descrição<input id="product-description" maxlength="150" placeholder="Uma breve descrição do produto"></label>
+          <label class="wide">Detalhes separados por vírgula<input id="product-details" placeholder="Ex.: 4% vol, 10 IBU"></label>
+          <label class="wide">Etiqueta<input id="product-tag" maxlength="25" placeholder="Ex.: MAIS PEDIDO"></label>
+        </div>
+        <div class="form-actions"><button class="primary-button" type="submit" id="save-button">SALVAR PRODUTO</button><button class="secondary-button hidden" type="button" id="cancel-edit">CANCELAR EDIÇÃO</button></div>
+      </form>
+    </section>
+
+    <section class="admin-card">
+      <div class="list-heading"><h2>Produtos cadastrados</h2><span id="product-total">0 itens</span></div>
+      <div class="admin-table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Status</th><th>Ações</th></tr></thead><tbody id="admin-product-list"></tbody></table></div>
+    </section>
+  </main>
+  <script src="js/admin.js"></script>
+</body>
+</html>
