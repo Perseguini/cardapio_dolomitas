@@ -46,7 +46,9 @@ function renderProducts() {
     <article class="product-card">
       <div class="product-art">
         <span class="product-tag">${escapeHTML(product.tag || product.category)}</span>
-        <span class="product-emoji">${escapeHTML(product.emoji || defaultEmoji[product.category] || "🍽️")}</span>
+        ${product.image_url
+          ? `<img class="product-photo" src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.name)}" loading="lazy">`
+          : `<span class="product-emoji">${escapeHTML(product.emoji || defaultEmoji[product.category] || "🍽️")}</span>`}
       </div>
       <div class="product-info">
         <h3>${escapeHTML(product.name)}</h3>

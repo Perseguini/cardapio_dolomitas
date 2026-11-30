@@ -35,3 +35,8 @@ td strong { color: var(--cream); }
   .form-actions { flex-direction: column; }
   .form-actions .primary-button { width: 100%; }
 }
+
+.photo-preview { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.photo-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.form-grid .check { flex-direction: row; align-items: center; gap: 8px; }
+.form-grid .check input { width: auto; }

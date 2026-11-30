@@ -35,6 +35,52 @@ $("logout-button").addEventListener("click", async () => {
 
 sb.auth.getSession().then(({ data }) => showPanel(!!data.session));
 
+
+/* ---------- Fotos (Supabase Storage) ---------- */
+const BUCKET = "produtos";
+
+// Reduz a foto (máx. 900px, JPEG) para o cardápio carregar rápido no celular.
+function resizeImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 900 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Falha ao processar a imagem")), "image/jpeg", 0.82);
+    };
+    img.onerror = () => reject(new Error("Arquivo de imagem inválido"));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+async function uploadPhoto(file) {
+  const blob = await resizeImage(file);
+  const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+  const { error } = await sb.storage.from(BUCKET).upload(path, blob, { contentType: "image/jpeg" });
+  if (error) throw error;
+  return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+async function deletePhoto(url) {
+  if (!url) return;
+  const path = url.split(`/${BUCKET}/`)[1];
+  if (path) await sb.storage.from(BUCKET).remove([path]);
+}
+
+function showPreview(url) {
+  $("photo-preview").src = url || "";
+  $("photo-preview").classList.toggle("hidden", !url);
+  $("remove-photo-label").classList.toggle("hidden", !url || !$("product-id").value);
+}
+
+$("product-photo").addEventListener("change", () => {
+  const file = $("product-photo").files[0];
+  if (file) showPreview(URL.createObjectURL(file));
+});
+
 /* ---------- Produtos ---------- */
 async function loadProducts() {
   const { data, error } = await sb.from("produtos").select("*").order("category").order("name");
@@ -63,6 +109,7 @@ function renderList() {
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const id = $("product-id").value;
+  const current = products.find(item => String(item.id) === id);
   const product = {
     name: $("product-name").value.trim(),
     category: $("product-category").value,
@@ -73,13 +120,28 @@ form.addEventListener("submit", async event => {
     tag: $("product-tag").value.trim() || $("product-category").value
   };
 
-  const { error } = id
-    ? await sb.from("produtos").update(product).eq("id", id)
-    : await sb.from("produtos").insert(product);
+  $("save-button").disabled = true;
+  try {
+    const file = $("product-photo").files[0];
+    if (file) {
+      product.image_url = await uploadPhoto(file);
+      await deletePhoto(current?.image_url);
+    } else if ($("remove-photo").checked) {
+      product.image_url = null;
+      await deletePhoto(current?.image_url);
+    }
 
-  if (error) { alert("Erro ao salvar: " + error.message); return; }
-  resetForm();
-  loadProducts();
+    const { error } = id
+      ? await sb.from("produtos").update(product).eq("id", id)
+      : await sb.from("produtos").insert(product);
+    if (error) throw error;
+    resetForm();
+    loadProducts();
+  } catch (error) {
+    alert("Erro ao salvar: " + error.message);
+  } finally {
+    $("save-button").disabled = false;
+  }
 });
 
 $("admin-product-list").addEventListener("click", async event => {
@@ -100,6 +162,7 @@ $("admin-product-list").addEventListener("click", async event => {
     $("product-description").value = item.description ?? "";
     $("product-details").value = (item.details ?? []).join(", ");
     $("product-tag").value = item.tag ?? "";
+    showPreview(item.image_url);
     $("form-title").textContent = "Editar produto";
     $("save-button").textContent = "SALVAR ALTERAÇÕES";
     $("cancel-edit").classList.remove("hidden");
@@ -111,6 +174,7 @@ $("admin-product-list").addEventListener("click", async event => {
     ({ error } = await sb.from("produtos").update({ available: !find(toggle).available }).eq("id", toggle));
   } else if (del && confirm("Tem certeza que deseja excluir este produto?")) {
     ({ error } = await sb.from("produtos").delete().eq("id", del));
+    if (!error) await deletePhoto(find(del)?.image_url);
   } else return;
 
   if (error) alert("Erro: " + error.message);
@@ -122,6 +186,7 @@ $("cancel-edit").addEventListener("click", resetForm);
 function resetForm() {
   form.reset();
   $("product-id").value = "";
+  showPreview(null);
   $("form-title").textContent = "Adicionar produto";
   $("save-button").textContent = "SALVAR PRODUTO";
   $("cancel-edit").classList.add("hidden");

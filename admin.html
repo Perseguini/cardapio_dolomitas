@@ -41,6 +41,13 @@
           <label>Ícone<select id="product-emoji"><option value="">Automático (pela categoria)</option><option value="🍺">🍺 Chope</option><option value="🍻">🍻 Chopes brindando</option><option value="🍹">🍹 Drink</option><option value="🥃">🥃 Destilado / dose</option><option value="🍷">🍷 Vinho</option><option value="🥤">🥤 Refrigerante / suco</option><option value="💧">💧 Água</option><option value="🍟">🍟 Porção</option><option value="🍔">🍔 Lanche</option><option value="🍗">🍗 Frango</option><option value="🧀">🧀 Petisco</option><option value="🍽️">🍽️ Prato</option></select></label>
           <label class="wide">Descrição<input id="product-description" maxlength="150" placeholder="Uma breve descrição do produto"></label>
           <label class="wide">Detalhes separados por vírgula<input id="product-details" placeholder="Ex.: 4% vol, 10 IBU"></label>
+          <label class="wide">Foto do produto (opcional — se enviar foto, ela aparece no lugar do ícone)
+            <div class="photo-row">
+              <img id="photo-preview" class="photo-preview hidden" alt="Prévia da foto">
+              <input id="product-photo" type="file" accept="image/*">
+            </div>
+          </label>
+          <label class="wide check hidden" id="remove-photo-label"><input id="remove-photo" type="checkbox"> Remover a foto atual</label>
           <label class="wide">Etiqueta<input id="product-tag" maxlength="25" placeholder="Ex.: MAIS PEDIDO"></label>
         </div>
         <div class="form-actions"><button class="primary-button" type="submit" id="save-button">SALVAR PRODUTO</button><button class="secondary-button hidden" type="button" id="cancel-edit">CANCELAR EDIÇÃO</button></div>
